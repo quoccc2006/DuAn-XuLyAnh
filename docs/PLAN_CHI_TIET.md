@@ -38,9 +38,9 @@
 | B10 | Ảnh so sánh trực quan | ✅ xong | `src/visual.py` |
 | B11 | Kiểm tra nhiễu vs chi tiết thật (phản biện) | ✅ xong | `src/noise_check.py` |
 | B12 | **Viết bài báo 3 bài báo** | ⬜ **N1** | `docs/papers_review.md` |
-| B13 | **Chạy 30 seed, lập bảng mean ± SD** | ✅ xong | `results/metrics_seeds.json` (SD = 0 — thuật toán tất định) |
+| B13 | **Kiểm chứng tất định**: chạy lặp `seeds.py` → SD = 0 (thuật toán không có thành phần ngẫu nhiên). Không so với 30 seed của thầy (AWF có yếu tố ngẫu nhiên) | ✅ xong | `results/metrics_seeds.json` (SD = 0 — thuật toán tất định) |
 | B14 | **Đọc & hiểu code thuật toán, chuẩn bị phản biện** | ⬜ **N2** | `docs/algorithm_detail.md` |
-| B15 | **Chạy lại toàn bộ, kiểm tra tái lập** | ⬜ **Cả 3** | `docs/checklist.md` |
+| B15 | **Chạy lại toàn bộ, kiểm tra tái lập** | ⬜ **Cả 3** | `docs/REVIEW_VA_KE_HOACH_SUA.md` (kế hoạch) |
 
 ---
 
@@ -57,10 +57,10 @@
 |---|---|---|---|---|
 | 1.1 | Đọc **≥ 3 bài báo** từ IEEE/ScienceDirect/Springer | ① Yang et al., IEEE TIP 2021 (nguồn dữ liệu) ② Huang et al., AGCWD, IEEE TIP 2013 ③ Zuiderveld, CLAHE ④ Li et al., RRM, IEEE TIP 2018 ⑤ Hao et al., SDD, IEEE TMM 2020 | `docs/papers_review.md` | 2 ngày |
 | 1.2 | Tóm tắt **5 dòng** mỗi bài theo đúng khung slide Bài 0 | (i) bài toán (ii) đầu vào/ra (iii) sơ đồ khối (iv) kết quả & độ đo (v) demo | `docs/papers_review.md` | 1 ngày |
-| 1.3 | Viết lại **lý thuyết 4 chỉ số** từ slide Bài 2 + đề thi | µ, σ², H, G; giải thích vì sao đo trên kênh L CIELAB (có bằng chứng khớp bảng thầy) | `docs/theory_metrics.md` | 1,5 ngày |
-| 1.4 | Viết phần **công thức z̄ + cách xếp hạng + thang điểm** | Chứng minh μ,σ tính trên tập thuật toán (không tính Input) | `docs/theory_metrics.md` | 0,5 ngày |
-| 1.5 | Đề xuất **ý tưởng cải tiến** (đọc bảng thầy, tìm điểm yếu) | Phân tích: mỗi baseline mạnh ở chỉ số nào, yếu ở chỉ số nào → khoảng trống "làm sắc nét" | `docs/idea.md` | 1 ngày |
-| 1.6 | Làm **slide phần lý thuyết** (8–10 slide) | Tăng cường vs khôi phục · miền không gian vs tần số · 4 chỉ số · z̄ · điểm yếu baseline | `docs/slides_theory.md` | 1,5 ngày |
+| 1.3 | Viết lại **lý thuyết 4 chỉ số** từ slide Bài 2 + đề thi | µ, σ², H, G; giải thích vì sao đo trên kênh L CIELAB (có bằng chứng khớp bảng thầy) | `docs/report.md` §3.6 | 1,5 ngày |
+| 1.4 | Viết phần **công thức z̄ + cách xếp hạng + thang điểm** | Chứng minh μ,σ tính trên tập thuật toán (không tính Input) | `docs/report.md` §3.7 + `RESULTS_FINAL.md` §2 | 0,5 ngày |
+| 1.5 | Đề xuất **ý tưởng cải tiến** (đọc bảng thầy, tìm điểm yếu) | Phân tích: mỗi baseline mạnh ở chỉ số nào, yếu ở chỉ số nào → khoảng trống "làm sắc nét" | `docs/report.md` §4.1 + `results/ablation.md` | 1 ngày |
+| 1.6 | Làm **slide phần lý thuyết** (8–10 slide) | Tăng cường vs khôi phục · miền không gian vs tần số · 4 chỉ số · z̄ · điểm yếu baseline | `docs/SLIDES.md` slide 5–11 | 1,5 ngày |
 
 **🎤 Phần trình bày:** Slide 1–10 (mở đầu, lý thuyết, bài báo) — khoảng **8 phút**.
 
@@ -82,14 +82,14 @@
 | 2.4 | Chứng minh **bước khử nhiêu bảo toàn cạnh** là cần thiết | Dùng `src/noise_check.py`: AG ↑ do nhiễu ⇒ σ nhieû ↑, corrGrad ↓. Trích dẫn cảnh báo "nhiễu làm G tăng 35%" ở slide Bài 2 | `docs/algorithm_detail.md` | 1 ngày |
 | 2.5 | Chạy **tối ưu hoá tham số** trên tập Train | `src/tune.py` (tọa độ), `src/tune2.py` (đa mục tiêu: z̄ + corrGrad) | `results/tune_final.json` | 1 ngày |
 | 2.6 | Vẽ **sơ đồ khối thuật toán** | Sơ đồ 7 bước (dùng cho slide + báo cáo) | `docs/algorithm_detail.md` | 0,5 ngày |
-| 2.7 | Làm **slide phần thuật toán** (8–10 slide) | Kiến trúc, từng bước, công thức, so sánh với gốc | `docs/slides_algorithm.md` | 1,5 ngày |
+| 2.7 | Làm **slide phần thuật toán** (8–10 slide) | Kiến trúc, từng bước, công thức, so sánh với gốc | `docs/SLIDES.md` slide 12–20 + `docs/algorithm_detail.md` | 1,5 ngày |
 
 **🎤 Phần trình bày:** Slide 11–20 (thuật toán) — khoảng **9 phút**.
 
 **❓ Câu hỏi phản biện thuộc về N2:**
 - *"Vì sao fusion theo μ cục bộ?"* → Vì ảnh thiếu sáng có độ sáng không đồng đều; phương pháp đơn lẻ áp dụng một quy tắc cho toàn ảnh sẽ nâng vùng đã sáng (mất chi tiết) hoặc bỏ vùng tối. Ước lượng μ bằng Gauss σ=30 cho phép chuyển mượt.
 - *"Unsharp mask không làm nhiễu giả sao?"* → Đúng, và đây là lý do nhóm thêm bước lọc bảo toàn cạnh **trước** khi làm nét, đồng thời báo cáo σ nhiễu, corrGrad và AG tách vùng cạnh/phẳng. Kết quả trung thực: AG ở vùng cạnh cao nhất (0,4053) nhưng corrGrad (0,782) thấp hơn CLAHE.
-- *"Tham số tìm trên tập nào? Có rò rỉ không?"* → Tập Train 689 ảnh; GT chỉ dùng để **chọn tham số** trên tập train, không dùng trong thuật toán xử lý ảnh; 100 ảnh test chỉ dùng để báo cáo lần cuối.
+- *"Tham số tìm trên tập nào? Có rò rỉ không?"* → Tập Train có **689 ảnh**; tối ưu coordinate descent trên **30 ảnh mẫu**; GT chỉ dùng để **chọn tham số** trên tập train, không dùng trong thuật toán xử lý ảnh; 100 ảnh test chỉ dùng để báo cáo lần cuối.
 - *"Cải tiến của nhóm ở chỗ nào so với AWF?"* → (i) fusion theo độ sáng cục bộ thay vì trọng số cố định, (ii) unsharp mask có bước khử nhiễu bảo toàn cạnh, (iii) kéo giãn theo phân vị thay vì min/max, (iv) tăng cường chroma quanh trục trung tính, (v) tham số tối ưu có hệ thống trên tập train.
 
 ---
@@ -100,19 +100,19 @@
 | # | Việc | Cụ thể | Sản phẩm | Thời lượng |
 |---|---|---|---|---|
 | 3.1 | Chạy **đánh giá đầy đủ 100 ảnh**, seed=42 | `python src/evaluate.py --seed 42 --tag final` | `results/metrics_final.json` | 0,5 ngày |
-| 3.2 | Chạy **30 seed** (1–30) → mean ± SD (như thầy làm với AWF) | `--seed i --tag s{i}` rồi tổng hợp | `results/metrics_seed*.json` | 1 ngày |
-| 3.3 | Lập **bảng so sánh 3 cột**: Input / cài đặt của nhóm / bảng chuẩn của thầy | Giải thích **mọi** sai lệch bằng lý do kỹ thuật | `docs/comparison.md` | 1,5 ngày |
-| 3.4 | Kiểm chứng **công thức z̄** từ bảng thầy | Bảng z̄ của nhóm vs của thầy (AWF +1,4477 vs +1,4479 …) | `docs/comparison.md` | 0,5 ngày |
+| 3.2 | Chạy lặp kiểm chứng tất định (thuật toán không ngẫu nhiên → SD = 0) | `python src/seeds.py 30` | `results/metrics_seeds.json` | 0,5 ngày |
+| 3.3 | Lập **bảng so sánh 3 cột**: Input / cài đặt của nhóm / bảng chuẩn của thầy | Giải thích **mọi** sai lệch bằng lý do kỹ thuật | `docs/RESULTS_FINAL.md` §4.5 | 1,5 ngày |
+| 3.4 | Kiểm chứng **công thức z̄** từ bảng thầy | Bảng z̄ của nhóm vs của thầy (AWF +1,4477 vs +1,4479 …) | `docs/RESULTS_FINAL.md` §2 | 0,5 ngày |
 | 3.5 | Sinh **biểu đồ** (Hình 2 của thầy + hộp chỉ số + radar + so sánh trực quan) | `python src/figures.py`, `python src/visual.py` | `results/figures/*.png` | 1 ngày |
 | 3.6 | Viết **báo cáo** (mục 1–6, kết luận, tài liệu tham khảo) | Bám khung báo cáo đã dựng | `docs/report.md` | 2 ngày |
-| 3.7 | Làm **slide phần thực nghiệm** (8–10 slide) | Bảng, biểu đồ, ảnh so sánh, phân tích điểm yếu | `docs/slides_experiment.md` | 1,5 ngày |
+| 3.7 | Làm **slide phần thực nghiệm** (8–10 slide) | Bảng, biểu đồ, ảnh so sánh, phân tích điểm yếu | `docs/SLIDES.md` slide 21–29 | 1,5 ngày |
 
 **🎤 Phần trình bày:** Slide 21–32 (thực nghiệm, kết luận) — khoảng **9 phút**.
 
 **❓ Câu hỏi phản biện thuộc về N3:**
 - *"Vì sao dùng chỉ số no-reference?"* → Đề thi quy định 4 chỉ số no-reference để đánh giá công bằng giữa các nhóm (mỗi nhóm một thuật toán, không cùng ảnh GT trong thi). Nhóm vẫn báo cáo thêm PSNR/SSIM với GT ở mục tham khảo để kiểm chứng.
 - *"Sai lệch với bảng thầy do đâu?"* → Vì AWF không công bố mã nguồn, mỗi bài báo gốc có nhiều phiên bản cài đặt (ví dụ AGCWD còn 2 công thức mapping), nên giá trị phụ thuộc cài đặt. Nhóm chọn **bảng chuẩn của giảng viên làm tham chiếu xếp hạng** — đúng như đề thi — và báo cáo thêm cột của nhóm để minh bạch.
-- *"Chạy 30 seed có cần thiết?"* → Bảng 1 của giảng viên ghi rõ AWF đã kiểm chứng ổn định qua 30 lần chạy độc lập; làm tương tự để bảo đảm z̄ của nhóm không phải do may rủi.
+- *"Chạy 30 seed có cần thiết?"* → Thuật toán của nhóm **tất định** nên lặp lại cho kết quả y hệt (SD = 0). Đây **không phải** bằng chứng ổn định như 30 lần chạy độc lập của thầy với AWF (AWF có yếu tố ngẫu nhiên); nhóm không so sánh hai điều này.
 - *"Chỉ số nào nhóm thắng, chỉ số nào thua?"* → Nêu thẳng: thắng rõ ở MLI, E, AG; CI thấp hơn AGCWD — và giải thích đánh đổi này là hợp lý.
 
 ---
@@ -121,7 +121,7 @@
 
 | Việc | Người phụ trách | Ghi chú |
 |---|---|---|
-| Chạy lại toàn bộ pipeline từ đầu, kiểm tra tái lập | **N3** (kiểm) + N1, N2 (đối chiếu) | `docs/checklist.md` |
+| Chạy lại toàn bộ pipeline từ đầu, kiểm tra tái lập | **N3** (kiểm) + N1, N2 (đối chiếu) | `docs/REVIEW_VA_KE_HOACH_SUA.md` Bước 1–3 |
 | Luyện tập phản biện: mỗi người trả lời câu hỏi của người khác | **Cả 3** | Đổi chéo vai trò |
 | Làm slide & đồng bộ nội dung | **N1** (Bài 0, đề thi, lý thuyết) | Duy trì 1 file `docs/SLIDES.md` |
 | Đóng gói, nộp, in báo cáo | **N2** (đóng gói) | Kiểm tra đủ file bắt buộc |
@@ -133,7 +133,7 @@
 | Tuần | N1 | N2 | N3 | Cả nhóm | Cổng kiểm tra |
 |---|---|---|---|---|---|
 | **1** | 1.1, 1.2 (3 bài báo) | 2.1 (đọc code) | 3.1 (chạy đánh giá) | Họp kick-off, chốt hướng lai ghép | ⬜ R1 có 3 bài báo thật |
-| **2** | 1.3, 1.4 (lý thuyết) | 2.2, 2.3 (đặc tả + fusion) | 3.2 (30 seed) | Review chéo, chốt bảng số liệu | ⬜ Bảng số liệu ổn định |
+| **2** | 1.3, 1.4 (lý thuyết) | 2.2, 2.3 (đặc tả + fusion) | 3.2 (kiểm chứng tất định) | Review chéo, chốt bảng số liệu | ⬜ Bảng số liệu ổn định |
 | **3** | 1.5 (ý tưởng) | 2.4, 2.5 (tối ưu) | 3.3, 3.4 (đối chiếu) | Chốt tham số cuối | ⬜ z̄ > 1,45 |
 | **4** | 1.6 (slide lý thuyết) | 2.6, 2.7 (sơ đồ + slide) | 3.5 (biểu đồ) | Viết báo cáo | ⬜ Slide 1 lần |
 | **5** | Rà soát lý thuyết | Rà soát thuật toán | Rà soát số liệu + 3.6 | **Nộp + luyện phản biện** | ⬜ Checklist đầy đủ |
@@ -150,8 +150,8 @@
 - [ ] Bảng 4 chỉ số + z̄ + xếp hạng, **có cột của giảng viên để đối chiếu**
 - [ ] Biểu đồ z̄ (Hình 2) + ảnh so sánh trực quan
 - [ ] Chạy lặp (tất định → SD = 0), báo cáo trung thực
-- [ ] **z̄_C = +1,7115 > AWF (+0,6845) cùng quần thể** và thắng cả 4 baseline ở cả 4 chỉ số *(R6)*
-- [x] **LAG-Fusion hạng 1 khi xếp hạng trên code nhóm (+1,9274)** sau khi cài lại RRM/SDD bám mô hình gốc
+- [ ] **z̄_C = +1,7124 > AWF (+0,6836) cùng quần thể** và thắng cả 4 baseline ở cả 4 chỉ số *(R6)*
+- [x] **LAG-Fusion hạng 1 khi xếp hạng trên code nhóm (+1,9275)** sau khi cài lại RRM/SDD bám mô hình gốc
 - [ ] Thảo luận điểm yếu + phòng vệ phản biện
 - [ ] Slide trình bày + tài liệu tự vấn đáp
 
@@ -174,8 +174,8 @@
 | F4 | `clipLimit` của CLAHE tăng 2 → 32 làm AG nhảy 0,0093 → 0,13+ | Hiệu chỉnh tham số đơn giản đã là cải tiến đáng kể |
 | F5 | Unsharp mask trên ảnh nhiễu làm **AG tăng do nhiễu** (σ nhiễu 52,7; corrGrad với GT chỉ 0,540) | Cùng cảnh báo ở slide Bài 2 ("nhiễu làm G tăng 35%") → nhóm thêm bước **lọc bảo toàn cạnh** trước khi làm nét |
 | F6 | Bảng chuẩn của thầy **không tái lập tuyệt đối** khi cài lại từ bài báo gốc (sai 10–35%) | Vì AWF không công bố mã nguồn và mỗi bài gốc có nhiều phiên bản → nhóm dùng **bảng của giảng viên làm tham chiếu xếp hạng** (đúng đề thi) và báo cáo thêm cột của nhóm để minh bạch |
-| F7 | Tối ưu tham số trên tập Train 689 ảnh, **không dùng GT trong thuật toán**, test chỉ dùng để báo cáo | Tránh rò rỉ dữ liệu — trả lời trực tiếp câu hỏi phản biện |
-| F8 | **BUG đã phát hiện & sửa trong quá trình làm**: tham số `denoise`, `dsigma`, `pct` bị mất khi truyền từ file JSON vào hàm xử lý → đánh giá cuối khác với thuật toán thật | Nhóm đã sửa và **tái tối ưu lại toàn bộ** (`src/tune2.py` → `src/evaluate.py` dùng chung `make_proposed`) → kết quả cuối z̄_C = **+1,7115**, AG_edge cao nhất, hạng 1 trên code nhóm (+1,9274) |
+| F7 | Tối ưu tham số trên **30 ảnh mẫu** của tập Train (689 ảnh có sẵn), **không dùng GT trong thuật toán**, test chỉ dùng để báo cáo | Tránh rò rỉ dữ liệu — trả lời trực tiếp câu hỏi phản biện |
+| F8 | **BUG đã phát hiện & sửa trong quá trình làm**: tham số `denoise`, `dsigma`, `pct` bị mất khi truyền từ file JSON vào hàm xử lý → đánh giá cuối khác với thuật toán thật | Nhóm đã sửa và **tái tối ưu lại toàn bộ** (`src/tune2.py` → `src/evaluate.py` dùng chung `make_proposed`) → kết quả cuối z̄_C = **+1,7124**, AG_edge cao nhất, hạng 1 trên code nhóm (+1,9275) |
 | F9 | Nhóm tự kiểm tra bằng `src/noise_check.py`: AG tách vùng cạnh/phẳng của GT | PROPOSED có **AG_edge cao nhất** (0,4053) ⇒ phần lớn mức tăng AG ở vùng cạnh. Nhưng AG_flat (0,0862) vẫn cao hơn baseline (RRM 0,0063) và corrGrad (0,782) thấp hơn Input/CLAHE — báo cáo trung thực |
-| F11 | **RRM/SDD đã được cài lại bám mô hình gốc** (Retinex tách illumination/reflectance + khử nhiễu) | Trước: RRM quá sáng (MLI 0,55), SDD tối hơn Input. Sau: SDD MLI 0,19, RRM MLI 0,13 → **LAG-Fusion hạng 1 trên chính code nhóm** (+1,9274) |
-| F10 | **Quần thể chuẩn hoá z̄**: ngưỡng AWF +1,4479 chỉ có nghĩa trong bảng 5 pp của thầy | PROPOSED: +2,9372 (quần thể A), +1,7858 (B, không có AWF), **+1,7115** (C, 6 pp, AWF = +0,6845) — kết luận Hạng A không đổi ở cả ba |
+| F11 | **RRM/SDD đã được cài lại bám mô hình gốc** (Retinex tách illumination/reflectance + khử nhiễu) | Trước: RRM quá sáng (MLI 0,55), SDD tối hơn Input. Sau: SDD MLI 0,19, RRM MLI 0,13 → **LAG-Fusion hạng 1 trên chính code nhóm** (+1,9275) |
+| F10 | **Quần thể chuẩn hoá z̄**: ngưỡng AWF +1,4479 chỉ có nghĩa trong bảng 5 pp của thầy | PROPOSED: +2,9398 (quần thể A), +1,7861 (B, không có AWF), **+1,7124** (C, 6 pp, AWF = +0,6836) — kết luận Hạng A không đổi ở cả ba |

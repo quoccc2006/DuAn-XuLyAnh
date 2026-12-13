@@ -51,7 +51,7 @@
 Chuyển đổi:  BGR (uint8) → RGB → CIELAB (skimage, float [0,1]) → L ∈ [0,100]
 
 MLI = mean(L) / 100                       # Mean Luminance Intensity
-CI  = std(L)  / 255                       # Contrast Index
+CI  = std(L)  / 100                       # Contrast Index
 E   = −Σ p·log₂p   trên histogram 256 bin của round(L/100×255)
 AG  = mean(√(Gx² + Gy²)) / 255            # Gx = f(x,y+1)−f(x,y), Gy = f(x+1,y)−f(x,y)
 ```
@@ -61,7 +61,7 @@ AG  = mean(√(Gx² + Gy²)) / 255            # Gx = f(x,y+1)−f(x,y), Gy = f(x
 | | MLI | CI | E | AG |
 |---|---|---|---|---|
 | **Thầy (Input)** | 0,0500±0,0314 | 0,0443±0,0286 | 4,5533±0,7764 | 0,0129±0,0067 |
-| **Code của nhóm (100 ảnh)** | 0,0500±0,0312 | 0,0443±0,0284 | 4,5533±0,7725 | 0,0129±0,0067 |
+| **Code của nhóm (100 ảnh)** | 0,0500±0,0314 | 0,0443±0,0286 | 4,5533±0,7764 | 0,0129±0,0067 |
 
 → Dùng bộ đo này để báo cáo, kết quả **so sánh được trực tiếp** với bảng của thầy.
 
@@ -122,7 +122,7 @@ Output
 | **E** | 7,2184 | đã khá cao | stretch + gamma → ≥ 7,2 |
 | **MLI** | 0,3317 | AWF cao nhất | target-based fusion → 0,32–0,38 |
 
-> **Lưu ý phòng thủ phản biện:** AWF có z̄ = 1,4479 trong bảng 5 thuật toán của thầy (CLAHE, AGCWD, SDD, RRM, AWF). Để so sánh công bằng, nhóm báo cáo z̄ trên **cùng 6 phương pháp** (thêm PROPOSED): PROPOSED +1,7115 vs AWF +0,6845. Con số +1,7858 (4 baseline + PROPOSED, không có AWF) *không* so trực tiếp được với +1,4479 và nhóm không dùng nó để so với ngưỡng.
+> **Lưu ý phòng thủ phản biện:** AWF có z̄ = 1,4479 trong bảng 5 thuật toán của thầy (CLAHE, AGCWD, SDD, RRM, AWF). Để so sánh công bằng, nhóm báo cáo z̄ trên **cùng 6 phương pháp** (thêm PROPOSED): PROPOSED +1,7124 vs AWF +0,6836. Con số +1,7861 (4 baseline + PROPOSED, không có AWF) *không* so trực tiếp được với +1,4479 và nhóm không dùng nó để so với ngưỡng.
 
 ---
 
@@ -134,9 +134,9 @@ Output
 |---|---|---|---|
 | 1.1 | Đọc **≥3 bài báo** từ IEEE Xplore / ScienceDirect / SpringerLink (bắt buộc R1) | ① Yang et al., IEEE TIP 2021 (LOL-v2, nguồn dữ liệu) ② Huang et al., IEEE TIP 2013 (AGCWD) ③ Zuiderveld 1994 (CLAHE) ④ Li et al. 2018 (RRM) ⑤ Hao et al. 2020 (SDD) | File `docs/papers_review.md` |
 | 1.2 | Viết tóm tắt **5 dòng** cho mỗi bài (theo đúng khung slide Bài 0: bài toán → đầu vào/ra → sơ đồ khối → kết quả/độ đo → demo) | So khớp với baseline của thầy | `docs/papers_review.md` |
-| 1.3 | **Lý thuyết 4 chỉ số** + công thức chuẩn hóa z̄ + cách tính z̄ từ bảng thầy | Viết lại từ slide Bài 2 (µ, σ², H, G) + slide thi | `docs/theory_metrics.md` |
-| 1.4 | **Tìm & đề xuất ý tưởng cải tiến** | Đọc slide "Yêu cầu thực hiện" để biết AWF là gì, suy ra điểm yếu | `docs/idea.md` |
-| 1.5 | **Slide trình bày phần lý thuyết** (10–12 slide) | Nói rõ: tăng cường vs khôi phục, miền không gian vs tần số, 4 chỉ số, z̄ | `docs/slides_theory.md` |
+| 1.3 | **Lý thuyết 4 chỉ số** + công thức chuẩn hóa z̄ + cách tính z̄ từ bảng thầy | Viết lại từ slide Bài 2 (µ, σ², H, G) + slide thi | `docs/report.md` §3.6–3.7 |
+| 1.4 | **Tìm & đề xuất ý tưởng cải tiến** | Đọc slide "Yêu cầu thực hiện" để biết AWF là gì, suy ra điểm yếu | `docs/report.md` §4.1 + `results/ablation.md` |
+| 1.5 | **Slide trình bày phần lý thuyết** (10–12 slide) | Nói rõ: tăng cường vs khôi phục, miền không gian vs tần số, 4 chỉ số, z̄ | `docs/SLIDES.md`, `docs/THUYET_TRINH.md` |
 
 **Điểm phản biện thuộc về người này:** "Vì sao chọn hướng lai ghép?", "Vì sao không chọn học sâu?", "z̄ tính như thế nào, dùng mẫu nào làm μ/σ?"
 
@@ -147,7 +147,7 @@ Output
 | # | Nhiệm vụ | Cụ thể | Sản phẩm cần nộp |
 |---|---|---|---|
 | 2.1 | Cài đặt **4 baseline** từ bài báo: CLAHE, AGCWD, RRM, SDD | Mỗi cái 1 file Python, có docstring giải thích từng bước | `src/algorithms.py` |
-| 2.2 | Cài đặt **AWF** (mốc chuẩn của thầy) để tự đối chiếu | Đọc lại bài báo AWF, code lại | `src/awf.py` |
+| 2.2 | Cài đặt **AWF** để tự đối chiếu | ⚠️ Không có mã nguồn AWF công khai — dùng **bảng chuẩn của thầy** làm mốc, giải thích rõ (xem `docs/papers_review.md` cuối) | `docs/RESULTS_FINAL.md` §2 |
 | 2.3 | Cài đặt **thuật toán đề xuất LAG-Fusion** | 7 bước trong sơ đồ mục 4.1 | `src/algorithms.py::m_lagfusion` |
 | 2.4 | **Hiệu chỉnh tham số** (tối ưu hoá) | Quét grid trên **30 ảnh của tập train** (coordinate descent) — GT của Train chỉ dùng để chọn tham số (corrGrad), **không dùng 100 ảnh test** để tránh rò rỉ | `src/tune.py` |
 | 2.5 | **Kinh nghiệm bảo vệ ý tưởng** | Ảnh đầu ra trước/sau, chú thích công thức | `docs/algorithm_detail.md` |
@@ -163,9 +163,9 @@ Output
 | 3.1 | Xây **bộ đo 4 chỉ số** khớp bảng thầy | `src/metrics.py` — **đã xong & đã kiểm chứng** | `src/metrics.py` |
 | 3.2 | Xây **hệ đo z̄ + xếp hạng** | `src/evaluate.py` — tự tính μ,σ trên tập thuật toán, xuất bảng + biểu đồ | `src/evaluate.py` |
 | 3.3 | **Chạy thực nghiệm đầy đủ** 100 ảnh test, seed=42, ≥30 lần chạy lặp để báo cáo ổn định (như thầy làm với AWF) | Tạo `results/metrics_final.json` + bảng LaTeX/Markdown | `results/` |
-| 3.4 | **Đối chiếu với bảng thầy** | Điền cột Input/CLAHE/AGCWD/RRM/SDD của nhóm cạnh cột của thầy; giải thích mọi sai lệch | `docs/comparison.md` |
+| 3.4 | **Đối chiếu với bảng thầy** | Điền cột Input/CLAHE/AGCWD/RRM/SDD của nhóm cạnh cột của thầy; giải thích mọi sai lệch | `docs/RESULTS_FINAL.md` §4.5 |
 | 3.5 | **Bảng, biểu đồ** (Hình 2 của thầy): thanh z̄, hộp 4 chỉ số, ảnh so sánh trực quan trước/sau | matplotlib | `results/figures/` |
-| 3.6 | **Viết báo cáo + slide trình bày phần thực nghiệm** (10–12 slide) | Bố cục: bài toán → dữ liệu → phương pháp → thực nghiệm → kết quả → phản biện | `docs/report.md`, `docs/slides_experiment.md` |
+| 3.6 | **Viết báo cáo + slide trình bày phần thực nghiệm** (10–12 slide) | Bố cục: bài toán → dữ liệu → phương pháp → thực nghiệm → kết quả → phản biện | `docs/report.md`, `docs/SLIDES.md` |
 
 **Điểm phản biện thuộc về người này:** "Vì sao đo no-reference?", "Đo lặp lại 30 lần có cần thiết?", "Sai lệch với bảng thầy do đâu?"
 
@@ -176,7 +176,7 @@ Output
 | Tuần | Người 1 | Người 2 | Người 3 | Cả nhóm |
 |---|---|---|---|---|
 | 1 | Đọc 3 bài báo, viết `papers_review.md` | Cài 4 baseline | Hoàn thiện `metrics.py` (đã xong) | Họp kick-off, chốt ý tưởng |
-| 2 | Lý thuyết 4 chỉ số + `idea.md` | Cài LAG-Fusion + AWF | `evaluate.py` + chạy thử | Review chéo code |
+| 2 | Lý thuyết 4 chỉ số + ý tưởng cải tiến (`report.md`, `ablation.md`) | Cài LAG-Fusion + đối chiếu AWF qua bảng thầy | `evaluate.py` + chạy thử | Review chéo code |
 | 3 | Hiệu chỉnh tham số (grid search) | Chạy 100 ảnh × 30 seed | Đối chiếu bảng thầy | Chốt số liệu |
 | 4 | Làm slide lý thuyết | Vẽ sơ đồ thuật toán | Làm slide thực nghiệm | Viết báo cáo |
 | 5 | Rà soát báo cáo | Rà soát thuật toán | Rà soát số liệu | **Nộp + chuẩn bị phản biện** |
@@ -196,13 +196,14 @@ XLA_LOL2026/
 │   ├── evaluate.py       # chạy + z̄ + xếp hạng
 │   └── tune.py           # tối ưu hoá tham số
 ├── docs/
-│   ├── papers_review.md  # Người 1
-│   ├── theory_metrics.md # Người 1
+│   ├── papers_review.md  # Người 1 (R1)
+│   ├── report.md/RESULTS_FINAL.md  # lý thuyết 4 chỉ số + đối chiếu (Người 1, 3)
 │   ├── algorithm_detail.md # Người 2
-│   ├── comparison.md     # Người 3
-│   └── report.md         # cả nhóm
+│   ├── SLIDES.md/THUYET_TRINH.md  # slide + phản biện (cả nhóm)
+│   └── REVIEW_VA_KE_HOACH_SUA.md  # rà soát + kế hoạch sửa
 └── results/
     ├── metrics_*.json
+    ├── ablation.json / ablation.md  # bằng chứng cải tiến từng bước
     └── figures/
 ```
 
@@ -218,7 +219,7 @@ XLA_LOL2026/
 | AG tăng do nhiễu chứ? | Đúng — slide Bài 2: nhiễu muối làm G tăng 35%. Vì vậy dùng bilateral/median nhẹ + kiểm tra trực quan. |
 | Sao không dùng học sâu? | Cần dữ liệu train (689 ảnh có GT), thời gian huấn luyện lớn, và rủi ro overfit; hướng lai ghép cho z̄ cao hơn với ít rủi ro hơn — đúng lựa chọn thầy đưa ra. |
 | Cải tiến ở đâu so với AWF? | (i) fusion theo độ sáng cục bộ thay vì cố định, (ii) unsharp mask tối ưu AG, (iii) chroma boost cân bằng màu, (iv) tham số tối ưu hoá có hệ thống. |
-| Có bị rò rỉ (leakage) không? | Tham số tìm trên **tập Train 689 ảnh**; báo cáo trên **Test 100 ảnh**; không dùng GT để tối ưu. |
+| Có bị rò rỉ (leakage) không? | Tham số tìm trên **30 ảnh mẫu của tập Train** (689 ảnh có sẵn); báo cáo trên **Test 100 ảnh**; GT chỉ dùng để chọn tham số, không dùng trong thuật toán. |
 | Reproducible không? | Có `seed`, lưu `metrics_*.json`, script chạy 1 lệnh. |
 
 ---
@@ -232,5 +233,5 @@ XLA_LOL2026/
 - [ ] Bảng so sánh 4 chỉ số + z̄ + xếp hạng, có cột của thầy để đối chiếu
 - [ ] Biểu đồ Hình 2 (thanh z̄) + ảnh trực quan trước/sau
 - [ ] Chạy lặp (tất định → SD = 0), báo cáo mean ± SD trung thực
-- [ ] **z̄_C = +1,7115 > AWF (+0,6845) cùng quần thể, thắng cả 4 baseline ở cả 4 chỉ số**
+- [ ] **z̄_C = +1,7124 > AWF (+0,6836) cùng quần thể, thắng cả 4 baseline ở cả 4 chỉ số**
 - [ ] Slide trình bày + tài liệu tự vấn đáp phản biện

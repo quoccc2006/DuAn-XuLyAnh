@@ -99,7 +99,7 @@ $$L_2 = \text{Bilateral}_{5\times5,\ \sigma_{sp}=30}(L_1)$$
 | Phương án | σ nhiễu | corrGrad với GT | AG_edge | AG_flat | z̄_B |
 |---|---|---|---|---|---|
 | Unsharp **không** khử nhiễu | 52,7 | 0,540 | — | — | cao (giả) |
-| **Có** khử nhiễu bảo toàn cạnh | **24,87** | **0,782** | **0,4053** | 0,0862 | **+1,7858** *(z̄_B)* |
+| **Có** khử nhiễu bảo toàn cạnh | **24,87** | **0,782** | **0,4053** | 0,0862 | **+1,7861** *(z̄_B)* |
 
 σ nhiễu ước lượng bằng **phương pháp Immerkaer** (MAD trong khối 8×8); corrGrad là tương quan Pearson giữa gradient đầu ra và GT; AG_edge/AG_flat tách AG theo vùng cạnh/phẳng của GT (`src/noise_check.py`).
 **Đọc trung thực:** corrGrad 0,782 *thấp hơn* Input (0,818) và CLAHE (0,846); AG_edge cao nhất (0,4053) nhưng AG_flat (0,0862) cao hơn baseline (RRM 0,0063).
@@ -116,11 +116,15 @@ Với $k=3$, $\sigma_s=0{,}6$ (tính trên thang $[0,100]$).
 
 ## 8. BƯỚC 8 — TĂNG CƯỜNG BÃO HOÀ CHROMA
 
-Với trục trung tính $m = (a+b)/2$:
+Trục trung tính trong CIELAB là $a = b = 0$. Tăng bão hoà bằng cách nhân trực tiếp:
 
-$$a' = m + (a - m)\cdot c_{chroma},\qquad b' = m + (b - m)\cdot c_{chroma}$$
+$$a' = c_{chroma}\cdot a,\qquad b' = c_{chroma}\cdot b,\qquad C' = \sqrt{a'^2+b'^2} = c_{chroma}\,C$$
 
-**Vì sao quanh trục $a=b$?** Tăng bão hoà **đều** trong không gian màu, không làm lệch sắc độ (không tạo tông lạ). Giữ nguyên $L$ nên 4 chỉ số không bị ảnh hưởng trực tiếp.
+Nhân cả hai thành phần với cùng hệ số giữ nguyên **tỷ lệ $a/b$**, tức giữ nguyên **sắc độ (hue)** $h = \operatorname{atan2}(b,a)$, chỉ tăng độ bão hoà $C$.
+
+> **Sửa lỗi đã rà soát:** bản trước dùng $m = (a+b)/2$ làm "trục trung tính" — đây là sai về mặt màu học (trục trung tính thật là $a=b=0$). Công thức cũ làm lệch hue, ví dụ $a=50, b=0$ với $c=1{,}15$ cho $a'\approx53{,}75, b'\approx-3{,}75$ (sinh tông lạ). Đã sửa trong `src/algorithms.py::m_lagfusion`.
+
+**Giữ nguyên $L$** nên 4 chỉ số điểm ảnh không bị ảnh hưởng trực tiếp.
 
 ---
 
@@ -136,7 +140,7 @@ $$a' = m + (a - m)\cdot c_{chroma},\qquad b' = m + (b - m)\cdot c_{chroma}$$
 | Tăng bão hoà màu | Không | Không | — | **Có (×1,15)** |
 | Tối ưu tham số có hệ thống | Không | Không | Không | **Có (tọa độ, đa mục tiêu)** |
 | AG | 0,0647 | 0,0793 | 0,1052 | **0,1581** |
-| z̄ | −0,5687 | +0,4826 | +1,4479 | **+1,7115** |
+| z̄ | −0,5687 | +0,4826 | +1,4479 | **+1,7124** |
 
 ---
 
@@ -176,9 +180,9 @@ def lag_fusion(bgr, clip=8.0, grid=2, gmix=0.0, gamma=0.6, us=3.0, sig=0.6,
     Lf = Lc * 100.0
     Lf = np.clip(Lf + us * (Lf - cv2.GaussianBlur(Lf, (0, 0), sig)), 0, 100)
 
-    # (8) chroma
-    m = (a + b) / 2.0
-    lab[:, :, 0], lab[:, :, 1], lab[:, :, 2] = Lf, m + (a - m) * chroma, m + (b - m) * chroma
+    # (8) chroma: truc trung tinh la a=b=0, nhan truc tiep giu nguyen hue
+    a, b = a * chroma, b * chroma
+    lab[:, :, 0], lab[:, :, 1], lab[:, :, 2] = Lf, a, b
     return (np.clip(color.lab2rgb(lab) * 255 + 0.5, 0, 255).astype(np.uint8)[:, :, ::-1])
 ```
 

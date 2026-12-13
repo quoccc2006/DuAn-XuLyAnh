@@ -11,7 +11,7 @@
 | Phương pháp | MLI | CI | E | AG | z̄ |
 |---|---|---|---|---|---|
 | AWF *(mốc chuẩn giảng viên)* | 0,3317 | 0,1963 | 7,2184 | 0,1052 | +1,4479 |
-| **LAG-Fusion (đề xuất)** | **0,3832** | **0,3000** | **7,5298** | **0,1581** | **+2,9372** |
+| **LAG-Fusion (đề xuất)** | **0,3831** | **0,2999** | **7,5346** | **0,1581** | **+2,9398** |
 
 → Thắng AWF ở **cả 4/4 chỉ số**.
 
@@ -19,15 +19,15 @@
 
 | Quần thể chuẩn hoá | PROPOSED | AWF |
 |---|---|---|
-| Bảng cố định của thầy (5 pp) — `z̄_A` | +2,9372 | +1,4479 |
-| 4 baseline của thầy + PROPOSED (không có AWF) — `z̄_B` | +1,7858 | *(không có trong quần thể)* |
-| Đủ 6 phương pháp (5 pp thầy + PROPOSED) — `z̄_C` | **+1,7115** | +0,6845 |
+| Bảng cố định của thầy (5 pp) — `z̄_A` | +2,9398 | +1,4479 |
+| 4 baseline của thầy + PROPOSED (không có AWF) — `z̄_B` | +1,7861 | *(không có trong quần thể)* |
+| Đủ 6 phương pháp (5 pp thầy + PROPOSED) — `z̄_C` | **+1,7124** | +0,6836 |
 
 → Chỉ hàng đầu và hàng cuối so sánh được với AWF; hàng giữa chỉ dùng để xếp hạng nội bộ.
 
-**Lưu ý minh bạch:** khi xếp hạng trên *chính code của nhóm* cho 5 phương pháp (sau khi cài lại RRM/SDD bám mô hình gốc), LAG-Fusion **đứng hạng 1** (+1,9274) trước SDD (−0,17), CLAHE (−0,52), AGCWD (−0,58), RRM (−0,65). Xếp hạng của cuộc thi dùng bảng chuẩn của thầy; nhóm báo cáo thêm con số này (`docs/RESULTS_FINAL.md` §4.6).
+**Lưu ý minh bạch:** khi xếp hạng trên *chính code của nhóm* cho 5 phương pháp (sau khi cài lại RRM/SDD bám mô hình gốc), LAG-Fusion **đứng hạng 1** (+1,9275) trước SDD (−0,17), CLAHE (−0,52), AGCWD (−0,58), RRM (−0,65). Xếp hạng của cuộc thi dùng bảng chuẩn của thầy; nhóm báo cáo thêm con số này (`docs/RESULTS_FINAL.md` §4.6).
 
-→ PSNR: cao nhất thuộc về SDD (14,29 dB); LAG-Fusion 14,00 dB.
+→ PSNR: cao nhất thuộc về SDD (14,29 dB); LAG-Fusion 14,01 dB.
 
 ---
 
@@ -50,7 +50,7 @@ python src/tune2.py 25 4         # toi uu da muc tieu: zbar + corrGrad  <-- KHUY
 # 2. Danh gia day du tren 100 anh test
 python src/evaluate.py --seed 42 --tag final
 
-# 3. Kiem chung do on dinh 30 seed
+# 3. Kiem chung tinh chat tat dinh (chay lap SD = 0)
 python src/seeds.py 30
 
 # 4. Sinh bieu do
@@ -82,7 +82,7 @@ XLA_LOL2026/
 │   ├── tune.py         toi uu tham so (coordinate descent)
 │   ├── tune2.py        toi uu da muc tieu (zbar + corrGrad)
 │   ├── evaluate.py     danh gia + xep hang + bang markdown
-│   ├── seeds.py        chay 30 seed, tong hop mean +- SD
+│   ├── seeds.py        kiem chung tat dinh (chay lap, tong hop mean +- SD)
 │   ├── figures.py      sinh bieu do
 │   ├── visual.py       sinh anh so sanh truc quan
 │   └── noise_check.py  kiem tra nhieu vs chi tiet that
@@ -136,7 +136,7 @@ Kiểm chứng trên dòng "Input" (100 ảnh):
 | | MLI | CI | E | AG |
 |---|---|---|---|---|
 | Giảng viên | 0,0500±0,0314 | 0,0443±0,0286 | 4,5533±0,7764 | 0,0129±0,0067 |
-| Nhóm | 0,0500±0,0312 | 0,0443±0,0284 | 4,5533±0,7725 | 0,0129±0,0067 |
+| Nhóm | 0,0500±0,0314 | 0,0443±0,0286 | 4,5533±0,7764 | 0,0129±0,0067 |
 
 ---
 

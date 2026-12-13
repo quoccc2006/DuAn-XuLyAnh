@@ -25,7 +25,7 @@
 
 Bài báo đồ án trình bày một phương pháp **tăng cường chất lượng ảnh thiếu sáng** trong miền không gian, đề xuất cho Cuộc thi Xử lý ảnh của học phần Xử lý ảnh số, Trường Đại học Thủy Lợi. Phương pháp được đặt tên **LAG-Fusion** (Local Adaptive Gamma + CLAHE Fusion) và gồm 8 bước: (1) chuyển đổi CIELAB, (2) cân bằng tương phản cục bộ CLAHE trên kênh sáng $L$, (3) tuỳ biến gamma theo histogram có trọng số cho vùng tối, (4) **lai ghép (fusion) hai nhánh theo độ sáng cục bộ** ước lượng bằng bộ lọc Gauss, (5) kéo giãn tương phản theo phân vị, (6) **lọc bảo toàn cạnh** (bilateral) nhằm loại nhiễu trước khi làm nét, (7) **lọc nét (unsharp masking)** và (8) tăng cường bão hoà màu.
 
-Đóng góp chính của nhóm: (a) chứng minh bằng mã nguồn rằng bộ 4 chỉ số no-reference MLI/CI/E/AG mà giảng viên sử dụng được tính trên **kênh $L$ của CIELAB** với các hằng số chuẩn hoá $1/100$, $1/255$ — khớp **tuyệt đối** với dòng "Input" của bảng chuẩn của giảng viên; (b) tái lập chính xác công thức điểm tổng hợp $\bar z = \tfrac14\sum z_i$ với sai số $\le 0{,}0002$ cho cả 5 thuật toán, xác nhận $\mu,\sigma$ được tính trên **tập các thuật toán so sánh, không tính ảnh gốc**; (c) đề xuất thuật toán lai ghép có cải tiến rõ ràng so với từng thành phần, được hiệu chỉnh tham số bằng **tối ưu hoá tọa độ trên tập Train** với hàm mục tiêu đa mục tiêu có **phạt sai lệch gradient** (để chống nhiễu giả), tuyệt đối không dùng 100 ảnh test để tinh chỉnh; (d) kết quả đạt $\bar z = +1{,}7115$ trên quần thể 6 phương pháp (5 pp của thầy + PROPOSED; AWF cùng quần thể $= +0{,}6845$) → **vượt AWF ở cả 4/4 chỉ số**, tương đương **Hạng A** theo thang điểm của cuộc thi, với AG ở vùng cạnh cao nhất (0,4053) và LAG-Fusion **hạng 1 khi xếp hạng trên chính code của nhóm** (+1,9274).
+Đóng góp chính của nhóm: (a) chứng minh bằng mã nguồn rằng bộ 4 chỉ số no-reference MLI/CI/E/AG mà giảng viên sử dụng được tính trên **kênh $L$ của CIELAB** với các hằng số chuẩn hoá $1/100$, $1/255$ — khớp **tuyệt đối** với dòng "Input" của bảng chuẩn của giảng viên; (b) tái lập chính xác công thức điểm tổng hợp $\bar z = \tfrac14\sum z_i$ với sai số $\le 0{,}0002$ cho cả 5 thuật toán, xác nhận $\mu,\sigma$ được tính trên **tập các thuật toán so sánh, không tính ảnh gốc**; (c) đề xuất thuật toán lai ghép có cải tiến rõ ràng so với từng thành phần, được hiệu chỉnh tham số bằng **tối ưu hoá tọa độ trên tập Train** với hàm mục tiêu đa mục tiêu có **phạt sai lệch gradient** (để chống nhiễu giả), tuyệt đối không dùng 100 ảnh test để tinh chỉnh; (d) kết quả đạt $\bar z = +1{,}7124$ trên quần thể 6 phương pháp (5 pp của thầy + PROPOSED; AWF cùng quần thể $= +0{,}6836$) → **vượt AWF ở cả 4/4 chỉ số**, tương đương **Hạng A** theo thang điểm của cuộc thi, với AG ở vùng cạnh cao nhất (0,4053) và LAG-Fusion **hạng 1 khi xếp hạng trên chính code của nhóm** (+1,9275).
 
 **Từ khoá:** tăng cường ảnh thiếu sáng · CIELAB · CLAHE · gamma thích nghi · unsharp masking · chỉ số no-reference · z-score.
 
@@ -65,7 +65,7 @@ Cân bằng histogram cục bộ chia ảnh thành $8\times 8$ tile, mỗi tile 
 Unsharp masking: $L_f = L + k\,(L - G_\sigma * L)$ với $G_\sigma$ là bộ lọc Gauss. Đây là công cụ trực tiếp nâng **Average Gradient** — điểm yếu chung của các baseline trong bảng chuẩn (SDD: AG = 0,0240; RRM: AG = 0,0207).
 
 ### 3.5. Xử lý ảnh màu (Bài 11) — không gian CIELAB
-Tách $L$ (sáng), $a,b$ (màu). Chỉ biến đổi $L$ giữ nguyên trục màu ⇒ không làm lệch màu; tăng bão hoà quanh trục trung tính $a = b$.
+Tách $L$ (sáng), $a,b$ (màu). Chỉ biến đổi $L$, còn $a,b$ nhân với cùng hệ số $c$ ≈ 1,15 ⇒ giữ nguyên tỉ lệ $a/b$ (hue), tăng độ bão hoà. Trục trung tính của CIELAB là $a=b=0$ — không phải $(a+b)/2$.
 
 ### 3.6. Bốn chỉ số đánh giá no-reference
 
@@ -139,7 +139,7 @@ Quan sát từ Bảng 1 của giảng viên: mỗi phương pháp mạnh ở m�
 | (5) | Min/max stretch | Kéo giãn theo **phân vị** (chịu nhiễu) | CI |
 | (6) | — | **Lọc bảo toàn cạnh** (bilateral) *trước* khi làm nét — chống nhiễu giả | AG (chân thực) |
 | (7) | — | **Unsharp masking** (không có trong baseline nào) | **AG** |
-| (8) | — | Tăng bão hoà chroma quanh trục trung tính | Chất lượng thị giác, E |
+| (8) | — | Tăng bão hoà chroma **nhân trực tiếp $a,b$** (giữ hue) | Chất lượng thị giác, E |
 
 ### 4.4. Tối ưu hoá tham số (không rò rỉ test)
 - Tập tối ưu: **tập Train** của LOL-v2-real (`data/Train/Low`), lấy **30 ảnh mẫu** cho mỗi lần chạy tối ưu (`results/tune_final.json` ghi `n_train: 30`).
@@ -149,7 +149,7 @@ Quan sát từ Bảng 1 của giảng viên: mỗi phương pháp mạnh ở m�
 - Thuật toán: **tối ưu hoá tọa độ** (coordinate descent) quét từng biến, lặp đến khi hội tụ.
 - Tham số tối ưu: `clip=8`, `grid=2`, `gmix=0`, `us=3`, `sig=0.6`, `pct=(3,97)`, `tgt=0.35`, `chroma=1.15`, `denoise=3`, `dsigma=30`.
 
-> **Ghi chú minh bạch:** bộ tối ưu **tự tắt nhánh gamma** (`gmix = 0`) vì sau khi hiệu chỉnh CLAHE (tile 2×2) và thêm bước khử nhiễu, nhánh này không còn đóng góp thêm cho z̄. **Ở cấu hình tối ưu, thuật toán thực thi là:** CLAHE (tile 2×2, clip 8) → stretch phân vị 3–97% → bilateral → unsharp mask → chroma. Cơ chế fusion theo μ vẫn có trong mã nguồn (`if gmix > 0`) nhưng không chạy. Nhóm trình bày đúng như vậy để không nói quá về những gì đã thực thi.
+> **Ghi chú minh bạch:** bộ tối ưu **tự tắt nhánh gamma** (`gmix = 0`) vì sau khi hiệu chỉnh CLAHE (tile 2×2) và thêm bước khử nhiễu, nhánh này không còn đóng góp thêm cho z̄. **Bằng chứng ablation** (`src/ablation.py`, `results/ablation.md`): bật lại `gmix=0,2` cho MLI 0,4791 (lệch xa 0,3317 của bảng thầy), CI 0,2798 và E 7,2893 đều **giảm** so với C5 (0,2999 / 7,5346); z̄_A tăng chỉ là hiệu ứng phóng đại của riêng biến MLI. Ở cấu hình tối ưu, thuật toán thực thi là: CLAHE (tile 2×2, clip 8) → stretch phân vị 3–97% → bilateral → unsharp mask → chroma. Cơ chế fusion theo μ vẫn có trong mã nguồn (`if gmix > 0`) nhưng không chạy. Nhóm trình bày đúng như vậy để không nói quá về những gì đã thực thi.
 
 ---
 
@@ -169,18 +169,31 @@ Quan sát từ Bảng 1 của giảng viên: mỗi phương pháp mạnh ở m�
 
 | Phương pháp | Nguồn | MLI | CI | E | AG | z̄ |
 |---|---|---|---|---|---|---|
-| Input | — | 0,0500±0,0312 | 0,0443±0,0284 | 4,5533±0,7725 | 0,0129±0,0067 | — |
+| Input | — | 0,0500±0,0314 | 0,0443±0,0286 | 4,5533±0,7764 | 0,0129±0,0067 | — |
 | **AWF** *(mốc chuẩn)* | thầy | 0,3317 | 0,1963 | 7,2184 | 0,1052 | **+1,4479** |
 | AGCWD | thầy | 0,2259 | 0,2085 | 6,8703 | 0,0793 | +0,4826 |
 | SDD | thầy | 0,2425 | 0,1192 | 6,5764 | 0,0240 | −0,5666 |
 | CLAHE | thầy | 0,1948 | 0,1273 | 6,4399 | 0,0647 | −0,5687 |
 | RRM | thầy | 0,2724 | 0,0922 | 6,2910 | 0,0207 | −0,7952 |
-| **PROPOSED (LAG-Fusion)** | **nhóm** | **0,3832±0,0717** | **0,3000±0,0252** | **7,5298±0,3231** | **0,1581±0,0837** | **+1,7115** |
+| **PROPOSED (LAG-Fusion)** | **nhóm** | **0,3831±0,0720** | **0,2999±0,0253** | **7,5346±0,3234** | **0,1581±0,0840** | **+1,7124** |
 
-→ **z̄ = +1,7115 trên quần thể 6 phương pháp (5 pp của thầy + PROPOSED)**, AWF cùng quần thể = **+0,6845** ⇒ **vượt AWF** và vượt cả CLAHE, AGCWD, SDD, RRM ⇒ **Hạng A (≥ 8,5 điểm)**.
-→ Trên bảng chuẩn cố định của thầy: z̄ = **+2,9372**. Trên bộ [4 baseline + PROPOSED] (không có AWF): **+1,7858** — con số này *không* so trực tiếp được với +1,4479.
+→ **z̄ = +1,7124 trên quần thể 6 phương pháp (5 pp của thầy + PROPOSED)**, AWF cùng quần thể = **+0,6836** ⇒ **vượt AWF** và vượt cả CLAHE, AGCWD, SDD, RRM ⇒ **Hạng A (≥ 8,5 điểm)**.
+→ Trên bảng chuẩn cố định của thầy: z̄ = **+2,9398**. Trên bộ [4 baseline + PROPOSED] (không có AWF): **+1,7861** — con số này *không* so trực tiếp được với +1,4479.
 
-> **Minh bạch:** khi xếp hạng trên *chính code của nhóm* cho 5 phương pháp, LAG-Fusion **hạng 1** (+1,9274) trước SDD (−0,17), CLAHE (−0,52), AGCWD (−0,58), RRM (−0,65) (§4.6 của `RESULTS_FINAL.md`).
+**Ablation — cải tiến riêng nằm ở bước nào** (`src/ablation.py`, 100 ảnh test):
+
+| Cấu hình luỹ tích | MLI | CI | E | AG | z̄_A |
+|---|---|---|---|---|---|
+| Input | 0,0500 | 0,0443 | 4,5533 | 0,0129 | −3,6298 |
+| + CLAHE (2×2) | 0,2831 | 0,1768 | 6,6173 | 0,0785 | +0,4181 |
+| + Stretch 3–97% | 0,3865 | 0,2800 | 6,8713 | 0,1262 | +2,1013 |
+| + Bilateral | 0,3826 | 0,2742 | **7,6935** | 0,0714 | +2,2482 |
+| + Unsharp | 0,3832 | 0,3001 | 7,5269 | **0,1581** | +2,9354 |
+| + Chroma **(PROPOSED)** | 0,3831 | 0,2999 | 7,5346 | 0,1581 | **+2,9398** |
+
+→ Kéo giãn phân vị đóng góp lớn nhất ở nửa đầu; bilateral đánh đổi AG lấy entropy (chống nhiễu giả); **unsharp đóng góp quyết định AG** (0,071 → 0,158) — đúng chỗ mà cả 5 phương pháp của thầy đều yếu (AG ≤ 0,1052). Xem `results/ablation.md` để biết vì sao không chọn bật lại fusion.
+
+> **Minh bạch:** khi xếp hạng trên *chính code của nhóm* cho 5 phương pháp, LAG-Fusion **hạng 1** (+1,9275) trước SDD (−0,17), CLAHE (−0,52), AGCWD (−0,58), RRM (−0,65) (§4.6 của `RESULTS_FINAL.md`).
 
 **Kiểm chứng chất lượng thật & chống nhiễu giả:**
 
@@ -191,9 +204,9 @@ Quan sát từ Bảng 1 của giảng viên: mỗi phương pháp mạnh ở m�
 | AGCWD | 12,19 | 0,425 | 6,20 | 0,832 |
 | SDD | 14,29 | 0,624 | — | — |
 | RRM | 11,85 | 0,444 | 2,56 | 0,698 |
-| **PROPOSED** | 14,00 | 0,433 | 24,87 | 0,782 |
+| **PROPOSED** | 14,01 | 0,433 | 24,87 | 0,782 |
 
-→ PROPOSED có **AG ở vùng cạnh cao nhất** (0,4053 — đo bằng AG tách theo mask gradient GT: vùng cạnh 0,4053 / vùng phẳng 0,0862, xem `src/noise_check.py`). PSNR cao nhất thuộc về **SDD (14,29 dB)**; PROPOSED 14,00 dB. corrGrad (0,782) thấp hơn CLAHE (0,846) và Input (0,818), σ nhiễu (24,87) cao hơn CLAHE/RRM — nhóm báo cáo trung thực các điểm này thay vì khẳng định "không có nhiễu".
+→ PROPOSED có **AG ở vùng cạnh cao nhất** (0,4053 — đo bằng AG tách theo mask gradient GT: vùng cạnh 0,4053 / vùng phẳng 0,0862, xem `src/noise_check.py`). PSNR cao nhất thuộc về **SDD (14,29 dB)**; PROPOSED 14,01 dB. corrGrad (0,782) thấp hơn CLAHE (0,846) và Input (0,818), σ nhiễu (24,87) cao hơn CLAHE/RRM — nhóm báo cáo trung thực các điểm này thay vì khẳng định "không có nhiễu".
 
 **Độ ổn định:** phương pháp **tất định** (không có thành phần ngẫu nhiên), nên chạy lặp lại cho kết quả giống hệt nhau (SD = 0). Đây *không phải* bằng chứng thực nghiệm về độ ổn định như 30 lần chạy của thầy với AWF (AWF có yếu tố ngẫu nhiên/khác nhau giữa các lần), chỉ đơn giản là hệ quả của tính tất định.
 
@@ -212,9 +225,9 @@ Quan sát từ Bảng 1 của giảng viên: mỗi phương pháp mạnh ở m�
 1. **Xác định chính xác bộ 4 chỉ số no-reference** của cuộc thi: đo trên kênh $L$ của CIELAB với $\text{MLI}=\mu_L/100$, $\text{CI}=\sigma_L/100$, entropy 256 bin của $\text{round}(L/100\times255)$, và $\text{AG}$ trên $L$ quy đổi thang $[0,255]$ rồi chia 255 — **khớp tuyệt đối** dòng "Input" của bảng chuẩn giảng viên.
 2. **Tái lập công thức xếp hạng $\bar z$** của giảng viên với sai số $\le 0{,}0002$ cho cả 5 thuật toán → xác nhận $\mu,\sigma$ tính trên tập thuật toán so sánh, **không tính ảnh gốc**.
 3. **Đề xuất LAG-Fusion** — 8 bước: CIELAB → CLAHE (tile 2×2) → nhánh gamma thích nghi → fusion theo độ sáng cục bộ → kéo giãn theo phân vị → lọc bảo toàn cạnh → unsharp mask → tăng chroma.
-4. **Kết quả:** $\bar z = +1{,}7115$ trên quần thể 6 phương pháp (AWF cùng quần thể $= +0{,}6845$), tức **vượt AWF** ở **cả 4/4 chỉ số** ⇒ **Hạng A**. AG ở vùng cạnh **0,4053** (cao nhất); PSNR 14,00 dB (cao nhất là SDD 14,29); corrGrad 0,782 (thấp hơn CLAHE). Khi xếp hạng trên chính code của nhóm, LAG-Fusion **hạng 1** (+1,9274).
+4. **Kết quả:** $\bar z = +1{,}7124$ trên quần thể 6 phương pháp (AWF cùng quần thể $= +0{,}6836$), tức **vượt AWF** ở **cả 4/4 chỉ số** ⇒ **Hạng A**. AG ở vùng cạnh **0,4053** (cao nhất); PSNR 14,01 dB (cao nhất là SDD 14,29); corrGrad 0,782 (thấp hơn CLAHE). Khi xếp hạng trên chính code của nhóm, LAG-Fusion **hạng 1** (+1,9275).
 5. **Tính khoa học:** tối ưu tham số trên tập Train với hàm mục tiêu đa mục tiêu có **phạt corrGrad**. Phương pháp **tất định** nên kết quả lặp lại y hệt (SD = 0).
-6. **Hạn chế:** thuật toán tăng cường cục bộ nên SSIM (0,433) thấp hơn CLAHE (0,442) — đánh đổi có ý thức giữa tương phản cục bộ và khớp cấu trúc GT. Nhóm đã báo cáo minh bạch điểm này.
+6. **Hạn chế:** (i) thuật toán tăng cường cục bộ nên SSIM (0,433) thấp hơn CLAHE (0,442) — đánh đổi có ý thức giữa tương phản cục bộ và khớp cấu trúc GT; (ii) **`corr_grad` ở cấu hình tối ưu là 0,7233, chưa đạt ngưỡng 0,80** đặt trong hàm mục tiêu (`results/tune_final.json`) — hàm phạt vẫn còn hiệu lực. Nhóm báo cáo thẳng điểm này thay vì nói đã đạt. Dù vậy, bilateral đã giảm σ nhiễu từ 52,7 xuống 24,87 và AG ở vùng cạnh đạt 0,4053 (cao nhất), nên màu/cạnh thật vẫn được bảo toàn tốt hơn so với bản không khử nhiễu.
 
 ---
 

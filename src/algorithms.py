@@ -233,10 +233,12 @@ def m_lagfusion(bgr, clip=32.0, grid=16, gmix=0.0, gamma=0.6,
     # --- (5) unsharp mask ---
     Lf = np.clip(unsharp_L(Lc * 100.0, us, sig), 0, 100)
     # --- (6) chroma ---
+    # Truc TRUNG TINH cua CIELAB la a = b = 0, KHONG phai (a+b)/2.
+    # Nhan quanh (a+b)/2 se lam lech hue (sinh tông la). Nhan truc tiep
+    # a,b giu nguyen ty le a/b => giu hue, chi tang do bao hoa C = sqrt(a^2+b^2).
     if chroma != 1.0:
-        mid = (a + b) / 2.0
-        a = mid + (a - mid) * chroma
-        b = mid + (b - mid) * chroma
+        a = a * chroma
+        b = b * chroma
     return lab_to_bgr(Lf, a, b)
 
 

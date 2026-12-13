@@ -38,18 +38,31 @@ REF = {
     "AWF":   {"MLI": 0.3317, "CI": 0.1963, "E": 7.2184, "AG": 0.1052, "z": 1.4479},
 }
 ORDER = ["RRM", "SDD", "CLAHE", "AGCWD", "AWF"]
+REF_M = np.array([[REF[n][m] for m in METRICS] for n in ORDER])  # dung ORDER, khong phai REF.values()
 AWF_Z = 1.4479
 
 
 def fig_zbar(res, path):
-    """Thanh xep hang zbar tren BO 5 phuong phap cua thay + PROPOSED."""
+    """Thanh xep hang zbar tren BO 6 phuong phap (5 pp cua thay + PROPOSED).
+
+    QUAN TRONG: AWF va PROPOSED phai nam trong CUNG mot quan the chuan hoa.
+    Dung zbar_C (ddof=0) cho MOI phuong phap; khong tron zbar_B (+1,7858,
+    quan the khong co AWF) voi zbar cua bang thay (+1,4479).
+    """
     names = list(ORDER)
-    zs = [REF[n]["z"] for n in names]
+    # zbar_C cua tung pp cua thay, tinh tren bo 6 (khong phai zbar bang thay)
+    _tab6 = np.vstack([REF_M, np.asarray([res["summary"]["PROPOSED"][m]["mean"]
+                                          for m in METRICS], float)]) if res else REF_M
+    _mu6, _sd6 = _tab6.mean(axis=0), _tab6.std(axis=0)
+    _sd6 = np.where(_sd6 > 0, _sd6, 1.0)
+    zs_all = {n: float(np.mean((REF_M[i] - _mu6) / _sd6)) for i, n in enumerate(ORDER)}
+    zs = [zs_all[n] for n in names]
     cols = ["#b0b0b0"] * 5
     cols[names.index("AWF")] = "#ff7f0e"
+    awf_c = zs_all["AWF"]
     if res:
         names.append("PROPOSED")
-        zs.append(res["zbar_B"])
+        zs.append(res["zbar_C"])          # zbar_C — CUNG quan the voi AWF
         cols.append("#2ca02c")
     idx = np.argsort(zs)
     names = [names[i] for i in idx]
@@ -61,13 +74,14 @@ def fig_zbar(res, path):
     for b, v in zip(bars, zs):
         ax.text(v + (0.05 if v >= 0 else -0.05), b.get_y() + b.get_height() / 2,
                 f"{v:+.2f}", va="center", ha="left" if v >= 0 else "right",
-                fontsize=11, fontweight="bold" if v > AWF_Z else "normal")
+                fontsize=11, fontweight="bold" if v == max(zs) else "normal")
     ax.axvline(0, color="k", lw=0.8)
-    ax.axvline(AWF_Z, color="#ff7f0e", ls="--", lw=1.4,
-               label="Mốc AWF (z̄ = +1,45) → Hạng A")
+    ax.axvline(awf_c, color="#ff7f0e", ls="--", lw=1.4,
+               label=f"AWF (z̄_C = {awf_c:+.2f}) — cùng quần thể")
     ax.set_xlabel("Điểm z̄ tổng hợp (4 chỉ số)")
-    ax.set_title("Xếp hạng theo điểm z̄ tổng hợp\n(bộ 5 phương pháp: 4 baseline của giảng viên + PROPOSED)",
-                 fontsize=11)
+    ax.set_title("Xếp hạng theo điểm z̄_C — 6 phương pháp (5 pp của thầy + PROPOSED)\n"
+                 "μ, σ tính trên CÙNG 6 phương pháp; không trộn z̄_bảng thầy với z̄_B",
+                 fontsize=10.5)
     ax.legend(loc="lower right", fontsize=9)
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()

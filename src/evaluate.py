@@ -115,7 +115,7 @@ def run_seed(seed: int, params=None, with_gt=True) -> dict:
                 if gt is not None and gt.shape == out.shape:
                     ps.append(psnr(out, gt))
                     ss.append(ssim(out, gt))
-        summary[name] = {m: {"mean": float(np.mean(vals[m])), "std": float(np.std(vals[m]))}
+        summary[name] = {m: {"mean": float(np.mean(vals[m])), "std": float(np.std(vals[m], ddof=1))}
                          for m in METRIC_NAMES}
         if ps:
             fr[name] = {"PSNR": float(np.mean(ps)), "SSIM": float(np.mean(ss))}
@@ -173,7 +173,7 @@ def main():
                 if gt is not None and gt.shape == out.shape:
                     ps.append(psnr(out, gt))
                     ss.append(ssim(out, gt))
-        summary[name] = {m: {"mean": float(np.mean(vals[m])), "std": float(np.std(vals[m]))}
+        summary[name] = {m: {"mean": float(np.mean(vals[m])), "std": float(np.std(vals[m], ddof=1))}
                          for m in METRIC_NAMES}
         per_image[name] = rows
         if ps:
