@@ -117,6 +117,26 @@
 
 ---
 
+## PHẦN C — PHÂN CÔNG 3 NGƯỜI (BẢN CHỐT · AI CŨNG TRA CỨU, CŨNG HIỂU CODE)
+
+> Nguyên tắc: **mỗi người có đúng 1 thuật toán chủ trì + 1 bài báo + 1 phần nội dung + 1 file code + 1 câu phản biện**, cộng thêm **1 lần giải thích chéo code của người khác**. Không ai "chỉ làm slide"; nhưng khi thầy hỏi chỉ có **1 người chủ trì trả lời**, hai người kia bổ sung.
+
+| | **N1** | **N2** | **N3** |
+|---|---|---|---|
+| **Thuật toán chủ trì** | CLAHE + AGCWD (histogram/gamma) | **LAG-Fusion** (unsharp + bilateral + chroma) | RRM + SDD (Retinex) |
+| **Tra cứu (bài báo)** | Zuiderveld 1994 + Huang 2013 | Yang 2021 (LOL-v2) + slide Bài 2 | Li 2018 + Hao 2020 |
+| **Nội dung chính** | Lý thuyết 4 chỉ số + z̄ (slide 5–11) | Pipeline + ablation + giải thích code (slide 12–20, 26b) | Bảng kết quả + figures + chống nhiễu (slide 21–28) |
+| **File code chủ trì** | `src/core.py` (metrics + z̄) | `src/algorithms.py::m_lagfusion` + `src/ablation.py` | `src/evaluate.py` + `src/noise_check.py` |
+| **Câu phản biện chính** | "z̄ tính sao? quần thể nào so được với 1,4479?" | "gmix=0 thì fusion còn không? cải tiến riêng ở bước nào?" | "AG cao có phải nhiễu? corrGrad 0,723?" |
+| **Giải thích chéo** | 1 dòng trong `m_lagfusion` | 1 dòng trong `metrics_from_L` | 1 dòng trong `m_rrm`/`m_sdd` |
+
+**Phần nhẹ nhất (dành cho người đang rà soát):** N3 — số liệu đã có sẵn trong `results/table_final.md`, `results/ablation.md`, chỉ cần đọc to + chỉ vào biểu đồ.
+
+### Lịch luyện 3 buổi (mỗi buổi ~40 phút)
+1. **Đọc chéo code:** mỗi người phản biện 1 dòng code của người kia (mở `src/algorithms.py` + `src/core.py`, chỉ tay đọc to).
+2. **Nối tiếp thuyết trình:** N1 8 phút → N2 9 phút → N3 8 phút, không nhìn tài liệu.
+3. **Phản biện chéo:** N1 hỏi N2, N2 hỏi N3, N3 hỏi N1 — mỗi người trả lời cả câu của mình lẫn câu người khác.
+
 ### 🤝 PHẦN CHUNG (làm cùng nhau, nhưng có người chịu trách nhiệm chính)
 
 | Việc | Người phụ trách | Ghi chú |

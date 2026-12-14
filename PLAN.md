@@ -191,7 +191,6 @@ XLA_LOL2026/
 │   ├── Low/     (100 ảnh Input thiếu sáng)
 │   └── High/    (100 ảnh GT tham chiếu — chỉ dùng để minh hoạ, KHÔNG dùng để tối ưu)
 ├── src/
-│   ├── metrics.py        # 4 chỉ số no-reference (đã khớp bảng thầy)
 │   ├── algorithms.py     # CLAHE, AGCWD, RRM, SDD + LAG-Fusion
 │   ├── evaluate.py       # chạy + z̄ + xếp hạng
 │   └── tune.py           # tối ưu hoá tham số

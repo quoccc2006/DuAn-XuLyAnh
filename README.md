@@ -75,7 +75,6 @@ XLA_LOL2026/
 │   └── Train/          689 anh train (Low + High) - dung de toi uu tham so
 ├── src/
 │   ├── core.py         chuyen doi mau, 4 chi so, z-score, bang chuan cua thay
-│   ├── metrics.py      wrapper cho 4 chi so (tuong thich)
 │   ├── algorithms.py   CLAHE, AGCWD, MSRCR, RRM, SDD + LAG-Fusion (de xuat)
 │   ├── quality.py      PSNR / SSIM (do chat luong tham chieu)
 │   ├── extract.py      trich xuat du lieu tu zip
